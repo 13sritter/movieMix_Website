@@ -3,43 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="/css/indexPageStyles.css" rel="stylesheet" type="text/css" />
     <title>MovieMix</title>
-    <link href="/css/indexPage/styles.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
     <h1 id="movieMixTitle">MovieMix: Movie Reviews</h1>
 
-    <div class="pie pie1" onclick="document.body.classList.remove('active')">
+    <!-- Inbetween Code is for the Nav Bar -->
+    <form action="/" id="sourcesForm">
+    <div class="pie pie1" id="sourcesFormButton" onclick="document.body.classList.remove('active')">
         <div class="pie-color pie-color1">
             <p class="pieSources">
                 Sources
             </p>
         </div>
     </div>
-    <div class="pie pie2" onclick="document.body.classList.remove('active')">
+    </form>
+
+    <form action="temp" id="reviewForm">
+    <div class="pie pie2" id="reviewFormButton" onclick="document.body.classList.remove('active')">
         <div class="pie-color pie-color2">
             <p class="pieReview">
                 Review
             </p>
         </div>
     </div>
-    <div class="pie pie3" onclick="document.body.classList.remove('active')">
+    </form>
+
+    <form action="/watchlist" id="watchlistForm">
+    <div class="pie pie3" id="watchlistFormButton" onclick="document.body.classList.remove('active')">
         <div class="pie-color pie-color3">
             <p class="pieWatchlist">
                 Watchlist
             </p>
         </div>
     </div>
-    <div class="pie pie4" onclick="document.body.classList.remove('active')">
+    </form>
+    
+    <form action="/search" id="searchForm">
+    <div class="pie pie4" id="searchFormButton" onclick="document.body.classList.remove('active')">
         <div class="pie-color pie-color4">
             <p class="pieSearch">
                 Search
             </p>
         </div>
     </div>
+    </form>
 
     <div class="menu" onclick="document.body.classList.toggle('active')">
     </div>
+    <!-- Inbetween Code is for the Nav Bar -->
 
     <br>
     <br>
@@ -67,7 +80,7 @@
     <br>
     <br>
 
-    <script src = "js/indexPage/script.js"></script>
+    <script src = "js/indexPageScript.js"></script>
 
 
 </body>

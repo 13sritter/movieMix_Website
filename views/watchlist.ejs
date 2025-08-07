@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieMix: Watchlist</title>
+    <link href="/css/watchlistPageStyles.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+
+        <h1 id="movieMixTitle">MovieMix: Movie Reviews</h1>
+
+        <h3> Watchlist Page </h3>
+
+    <!-- Inbetween Code is for the Nav Bar -->
+    <form action="temp" id="sourcesForm">
+    <div class="pie pie1" id="sourcesFormButton" onclick="document.body.classList.remove('active')">
+        <div class="pie-color pie-color1">
+            <p class="pieSources">
+                Sources
+            </p>
+        </div>
+    </div>
+    </form>
+
+    <form action="temp" id="reviewForm">
+    <div class="pie pie2" id="reviewFormButton" onclick="document.body.classList.remove('active')">
+        <div class="pie-color pie-color2">
+            <p class="pieReview">
+                Review
+            </p>
+        </div>
+    </div>
+    </form>
+
+    <form action="/watchlist" id="watchlistForm">
+    <div class="pie pie3" id="watchlistFormButton" onclick="document.body.classList.remove('active')">
+        <div class="pie-color pie-color3">
+            <p class="pieWatchlist">
+                Watchlist
+            </p>
+        </div>
+    </div>
+    </form>
+    
+    <form action="/search" id="searchForm">
+    <div class="pie pie4" id="searchFormButton" onclick="document.body.classList.remove('active')">
+        <div class="pie-color pie-color4">
+            <p class="pieSearch">
+                Search
+            </p>
+        </div>
+    </div>
+    </form>
+
+    <div class="menu" onclick="document.body.classList.toggle('active')">
+    </div>
+    <!-- Inbetween Code is for the Nav Bar -->
+
+    <script src = "js/watchlistPageScript.js"></script>
+     
+</body>
+</html>
