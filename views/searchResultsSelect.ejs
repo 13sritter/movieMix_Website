@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="/css/searchResultsSelectStyles.css" rel="stylesheet" type="text/css" />
+    <title>Search Results</title>
+</head>
+<body>
+
+    <table id="tableHeader">
+        <tr>
+            <td>
+                <a href="/search" id="backButton" onclick="reset()"> ⇦ Back To Search</a>
+            </td>
+            <td>
+                <h1 id="movieMixTitle">MovieMix: Movie Reviews</h1>
+            </td>
+        </tr>
+    </table>
+
+    <form method="POST" action="/searchResultsSelect" id="temp" name="temp">
+        <input type="hidden" id="getMovieIdVariable" name="getMovieIdVariable"> </input>
+        <input type="hidden" id="getMovieTitleVariable" name="getMovieTitleVariable"> </input>
+        <!-- Name must match index.mjs on  req.body.? -->
+        <br>
+    </form>
+
+    <br><br>
+
+    <div>
+
+    <table>
+        <tr>
+            <td id="tableImg">
+                <figure>
+                    <img id="moviePoster" src="https://image.tmdb.org/t/p/w342<%=searchResultsDetails.poster_path%>" alt="No Available Poster">
+                </figure>
+                <br>
+
+            </td>
+            <td id="tableInfo">
+                <div id="searchResultsForm">
+
+                    <span class="searchResultsFormTextHeader"> General Information: </span>
+                    <br>
+                    <b>Title:</b> <%=searchResultsDetails.title%>
+                    <br>
+                    <b>Description:</b> <%=searchResultsDetails.overview%>
+                    <br>
+                    <b>Release Date:</b> <%=searchResultsDetails.release_date%>
+                    <br>
+                    <b>Runtime:</b> <%=searchResultsDetails.runtime%> mins
+                    <br>
+                    <!--<b>Genre</b>-->
+  
+
+                    <br>
+                    <span class="searchResultsFormTextHeader">Production Information: </span>
+                    <br>
+                    <b>Budget:</b> $ <%=searchResultsDetails.budget%>
+                    <br>
+                    <b>Box Office:</b> $ <%=searchResultsDetails.revenue%>
+                    <br>
+                    <!--<b>Production Companies</b>-->
+
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <div id="searchResultsFormCredits">
+
+        <br>
+        <button id="creditsButton" onclick="castList(); crewList(); hideButton()">Reveal Credits </button>
+        <br>
+
+        <table id="tableCredits">
+            <tr>
+                <td id="tableCast">
+                    <p id="castList" name="castList"></p>
+                </td>
+                <td id="tableCrew">
+                    <p id="crewList" name="crewList"></p>
+                </td>
+            </tr>
+        </table>
+
+        <br>
+
+    </div>
+
+    <br><br>
+
+    <div id="searchResultsFormNYT">
+        <b>New York Times Articles that MAY Relate to this Film (Results Vary):</b>
+        <br>
+        <p id="searchResultsFormNYTPara">
+            <b>Title: </b><%=reviewNYT.response.docs[0].headline.main%> <br>
+            <b>Abstract: </b><%=reviewNYT.response.docs[0].abstract%> <br>
+            <b>URL: </b><a href="<%=reviewNYT.response.docs[0].web_url%>"><%=reviewNYT.response.docs[0].web_url%></a>
+            <br><br>
+
+            <b>Title: </b><%=reviewNYT.response.docs[1].headline.main%> <br>
+            <b>Abstract: </b><%=reviewNYT.response.docs[1].abstract%> <br>
+            <b>URL: </b><a href="<%=reviewNYT.response.docs[1].web_url%>"><%=reviewNYT.response.docs[1].web_url%></a>
+            <br><br>
+
+            <b>Title: </b><%=reviewNYT.response.docs[2].headline.main%> <br>
+            <b>Abstract: </b><%=reviewNYT.response.docs[2].abstract%> <br>
+            <b>URL: </b><a href="<%=reviewNYT.response.docs[2].web_url%>"><%=reviewNYT.response.docs[2].web_url%></a>
+            <br><br>
+
+        </p>
+    </div>
+    
+    </div>
+
+
+
+
+
+    <script src = "/js/searchResultsSelectScript.js"></script>
+    
+</body>
+</html>

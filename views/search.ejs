@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="/css/searchPageStyles.css" rel="stylesheet" type="text/css" />
+    <title>MovieMix: Search</title>
+</head>
+<body>
+    <h1 id="movieMixTitle">MovieMix: Movie Reviews</h1>
+
+    <h2> Search Page </h2>
+    <h3> What movie would you like to know more information about? </h3>
+
+    <br>
+
+    <form method="POST" action="/search">
+    <input type="text" name="searchInput" id="searchInput">
+    <button id="searchInputButton"> SEARCH </button>
+    </form>
+
+    <h3> Results of Search </h3>
+
+    <div id="searchResultsForm">
+
+        <% for (i=0; i < searchResults.results.length; i++){ %>
+            <div id="searchResultsFormLinks" data-href="/searchResultsSelect" onclick="saveMovieId('<%=searchResults.results[i].id%>') ; saveMovieTitle('<%=searchResults.results[i].title%>')">
+                <table>
+                    <tr>
+                        <td>
+                            <figure>
+                                <img id="moviePoster" src="https://image.tmdb.org/t/p/w92<%=searchResults.results[i].poster_path%>" alt="No Available Poster">
+                            </figure>
+                        </td>
+                        <td>
+                            <div id="searchResultsFormLinks2">
+                            <span id="titleText"><%=searchResults.results[i].title%></span> <br> <span id="releaseDateText">  (Released <%= searchResults.results[i].release_date%>)</span>
+                            <!--<%=searchResults.results[i].id%>-->
+                            </div> 
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        <% } %>
+
+    </div>
+    </div>
+
+    <!-- Inbetween Code is for the Nav Bar -->
+    <form action="temp" id="sourcesForm">
+    <div class="pie pie1" id="sourcesFormButton" onclick="document.body.classList.remove('active')">
+        <div class="pie-color pie-color1">
+            <p class="pieSources">
+                Sources
+            </p>
+        </div>
+    </div>
+    </form>
+
+    <form action="temp" id="reviewForm">
+    <div class="pie pie2" id="reviewFormButton" onclick="document.body.classList.remove('active')">
+        <div class="pie-color pie-color2">
+            <p class="pieReview">
+                Review
+            </p>
+        </div>
+    </div>
+    </form>
+
+    <form action="/watchlist" id="watchlistForm">
+    <div class="pie pie3" id="watchlistFormButton" onclick="document.body.classList.remove('active')">
+        <div class="pie-color pie-color3">
+            <p class="pieWatchlist">
+                Watchlist
+            </p>
+        </div>
+    </div>
+    </form>
+    
+    <form action="/search" id="searchForm">
+    <div class="pie pie4" id="searchFormButton" onclick="document.body.classList.remove('active')">
+        <div class="pie-color pie-color4">
+            <p class="pieSearch">
+                Search
+            </p>
+        </div>
+    </div>
+    </form>
+
+    <div class="menu" onclick="document.body.classList.toggle('active')">
+    </div>
+    <!-- Inbetween Code is for the Nav Bar -->
+
+    <script src = "js/searchPageScript.js"></script>
+
+</body>
+</html>

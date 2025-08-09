@@ -1,0 +1,18 @@
+#movieMixTitle{
+    color: white;
+    padding: 40px;
+    margin-top: -15px;
+    margin-bottom: -15px;
+    margin-right: -8px;
+    margin-left: -8px;
+}
+
+body{
+    background-color: #C32a2a;
+    color: white;
+    text-align: center;
+}
+
+#backButton{
+    color: white;
+}
