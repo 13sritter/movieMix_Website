@@ -1,0 +1,11 @@
+<%- include('../partials/head.ejs') %>
+<body>
+
+  <table>
+    <tr><th>ID</th><th>Name</th></tr>
+  <% for (user of users) { %>
+   <tr><td><%=user.userId%></td><td><%=user.firstName%> <%=user.lastName%></td></tr>
+  <% } %>
+   </table>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<%- include('../partials/head.ejs') %>
+<body>
+
+  <form method="post" action="/reviews/add">
+    Movie Title: <input name="movieTitle" type="text"><br>
+    Movie Year: <input name="movieYear" type="text"><br>
+    Movie ID: <input name="movieId" type="text"><br>
+    Movie Image: <input name="movieImage" type="text"><br>
+    User ID: <input name="userId" type="text"><br>
+    Rating: <input name="rating" type="text"><br>
+    Review Text: <textarea name="reviewText"></textarea><br>
+    <button>Add</button>
+  </form>
+</body>
+</html>

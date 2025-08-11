@@ -1,0 +1,114 @@
+
+
+
+.movie {
+  display: flex;
+  width: 400px;
+  /* border: 1px solid #dedede; */
+  background-color: #eee;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.movie img {
+  width: 100px;
+  display: block;
+  margin: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.movie .title {
+  margin-top: 15px;
+  font-size: 18px;
+}
+
+.movie .year {
+  font-size: 16px;
+}
+
+.movie table {
+  margin-bottom: 20px;
+}
+
+.stars {
+  color: gold;
+}
+
+.review {
+  display: flex;
+  column-gap: 20px;
+  background-color: #fff;
+  border-radius: 12px;
+  margin: 20px;
+  border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      margin-bottom: 25px;
+  align-items: center;
+  background-color: #eee;
+}
+
+.reviewInfo {
+  padding: 12px;
+  background-color: #fff;
+  flex-grow: 1;
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.reviewInfo label {
+  margin-right: 10px;
+}
+
+.editReview {
+  display: flex;
+  column-gap: 20px;
+  border-radius: 12px;
+  margin: 20px;
+  background-color: #fff;
+  border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      margin-bottom: 25px;
+       align-items: top;
+  background-color: #eee;
+}
+
+.editReview textarea {
+  width: 100%;
+  height: 150px;
+}
+
+.editReview .movie img {
+  width: 150px;
+
+}
+
+.editReview .movie {
+  width: 450px;
+}
+
+body {
+      background-color: #b52828; /* MovieMix red */
+    }
+    h1 {
+         text-align: center;
+      padding: 20px 0;
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+  nav {
+    text-align: right;
+    margin-right: 20px;
+  }
+
+  .toastWrapper {
+    height: 0px;
+    position: relative;
+    top: -70px;
+  }
+
+  .moreMovieInfo {
+    margin-top: 5px;
+  }
