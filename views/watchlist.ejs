@@ -1,0 +1,189 @@
+<!--Author: Shane Ritter-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieMix: Watchlist</title>
+    <link href="/css/watchlistPageStyles.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+
+        <h1 id="movieMixTitle">MovieMix: Movie Reviews</h1>
+        <h2> Watchlist Page </h2>
+
+        <div id="watchlistTableForm">
+
+            <!--Forms with no action have action called in JS file-->
+            <table id="watchlistTable">
+                <tr>
+                    <td class="tableData">
+                        <img src="/img/watchlistPage/watchlistCreateDecal.png" alt="createWatchlistDecal" class="watchlistThumbnail">
+                        <form id="watchlistCreate">
+                            <br>
+                            <br>
+                        <button id="createListButton" name="createListButton" class="buttonSize"> Create Watchlist </button>
+                        </form>
+                    </td>
+
+                    <td class="tableData">
+                        <img src="/img/watchlistPage/watchlistCreateDecal.png" alt="createWatchlistDecal" class="watchlistThumbnail">
+                        <form class="watchlistExists" id="form0">
+                            
+                        <span id="movieWatchlist0Title"></span>
+                        <br>
+                        <span id="movieWatchlist0Author"></span>
+                        <br>
+                        <input type="hidden" id="movieWatchlist0Id"></input>
+
+                        <div style="display: flex; align-items: center; gap: 10px; padding-left: 15px;">
+                        <button type="submit" id="viewTableButton" name="viewTableButton" class="buttonSize"> View Watchlists</button>
+                        </form> 
+
+                        <form class="deleteForm" id="form0Delete">
+                        <button id="deleteTableButton" name="deleteTableButton" class="buttonSize"> Delete Watchlist </button>
+                        </form>
+
+                        </div>
+                    </td>
+
+                    <td class="tableData">
+                        <img src="/img/watchlistPage/watchlistCreateDecal.png" alt="createWatchlistDecal" class="watchlistThumbnail">
+                        <form class="watchlistExists" id="form1">
+                        
+                        <span id="movieWatchlist1Title"></span>
+                        <br>
+                        <span id="movieWatchlist1Author"></span>
+                        <br>
+                        <input type="hidden" id="movieWatchlist1Id"></input>
+
+                        <div style="display: flex; align-items: center; gap: 10px; padding-left: 15px;">
+                        <button id="viewTableButton" name="viewTableButton" class="buttonSize"> View Watchlists</button>
+                        </form>
+
+                        <form class="deleteForm " id="form1Delete">
+                        <button id="deleteTableButton" name="deleteTableButton" class="buttonSize"> Delete Watchlist </button>
+                        </form>
+
+                        </div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="tableData">
+                        <img src="/img/watchlistPage/watchlistCreateDecal.png" alt="createWatchlistDecal" class="watchlistThumbnail">
+                        <form class="watchlistExists" id="form2">
+                        
+                        <span id="movieWatchlist2Title"></span>
+                        <br>
+                        <span id="movieWatchlist2Author"></span>
+                        <br>
+                        <input type="hidden" id="movieWatchlist2Id"></input>
+
+                        <div style="display: flex; align-items: center; gap: 10px; padding-left: 15px;">
+                        <button id="viewTableButton" name="viewTableButton" class="buttonSize"> View Watchlists</button>
+                        </form>
+
+                        <form class="deleteForm" id="form2Delete">
+                        <button id="deleteTableButton" name="deleteTableButton" class="buttonSize"> Delete Watchlist </button>
+                        </form>
+
+                        </div>
+                    </td>
+
+                    <td class="tableData">
+                        <img src="/img/watchlistPage/watchlistCreateDecal.png" alt="createWatchlistDecal" class="watchlistThumbnail">
+                        <form class="watchlistExists" id="form3">
+
+                        <span id="movieWatchlist3Title"></span>
+                        <br>
+                        <span id="movieWatchlist3Author"></span>
+                        <br>
+                        <input type="hidden" id="movieWatchlist3Id"></input>
+
+                        <div style="display: flex; align-items: center; gap: 10px; padding-left: 15px;">
+                        <button id="viewTableButton" name="viewTableButton" class="buttonSize"> View Watchlists</button> 
+                        </form>
+
+                        <form class="deleteForm" id="form3Delete">
+                        <button id="deleteTableButton" name="deleteTableButton" class="buttonSize"> Delete Watchlist </button>
+                        </form>
+
+                        </div>
+                    </td>
+
+                    <td class="tableData">   
+                        <img src="/img/watchlistPage/watchlistCreateDecal.png" alt="createWatchlistDecal" class="watchlistThumbnail">
+                        
+                        <form class="watchlistExists" id="form4">
+
+                        <span id="movieWatchlist4Title"></span>
+                        <br>
+                        <span id="movieWatchlist4Author"></span>
+                        <br>
+                        <input type="hidden" id="movieWatchlist4Id"></input>
+
+                        <div style="display: flex; align-items: center; gap: 10px; padding-left: 15px;">
+                        <button id="viewTableButton" name="viewTableButton" class="buttonSize"> View Watchlists</button>
+                        </form>
+
+                        <form class="deleteForm" id="form4Delete">
+                        <button id="deleteTableButton" name="deleteTableButton" class="buttonSize"> Delete Watchlist </button>
+                        </form>
+                        
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+
+    <!-- Inbetween Code is for the Nav Bar -->
+    <form action="temp" id="sourcesForm">
+    <div class="pie pie1" id="sourcesFormButton" onclick="document.body.classList.remove('active')">
+        <div class="pie-color pie-color1">
+            <p class="pieSources">
+                Sources
+            </p> 
+        </div>
+    </div>
+    </form>
+
+    <form action="temp" id="reviewForm">
+    <div class="pie pie2" id="reviewFormButton" onclick="document.body.classList.remove('active')">
+        <div class="pie-color pie-color2">
+            <p class="pieReview">
+                Review
+            </p>
+        </div>
+    </div>
+    </form>
+
+    <form action="/watchlist" id="watchlistForm">
+    <div class="pie pie3" id="watchlistFormButton" onclick="document.body.classList.remove('active')">
+        <div class="pie-color pie-color3">
+            <p class="pieWatchlist">
+                Watchlist
+            </p>
+        </div>
+    </div>
+    </form>
+    
+    <form action="/search" id="searchForm">
+    <div class="pie pie4" id="searchFormButton" onclick="document.body.classList.remove('active')">
+        <div class="pie-color pie-color4">
+            <p class="pieSearch">
+                Search
+            </p>
+        </div>
+    </div>
+    </form>
+
+    <div class="menu" onclick="document.body.classList.toggle('active')">
+    </div>
+    <!-- Inbetween Code is for the Nav Bar -->
+
+    <script src = "js/watchlistPageScript.js"></script>
+     
+</body>
+</html>
