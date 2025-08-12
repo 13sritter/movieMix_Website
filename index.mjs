@@ -24,6 +24,10 @@ app.get('/', (req, res) => {
    res.render('index');
 });
 
+app.get('/sources' , (req, res) => {
+   res.render('sources');
+})
+
 app.get('/search' , async (req, res) => {
     const url = `https://api.themoviedb.org/3/search/movie?&include_adult=false&language=en-US&page=1`;
     const options = {
@@ -159,7 +163,6 @@ app.get('/api/credits/:movieId', async (req, res) => {
   };
    const response = await fetch(urlCredits, optionsCredits);
    const data = await response.json();
-   console.log(data);
    res.json(data);
 });
 

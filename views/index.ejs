@@ -9,53 +9,9 @@
 <body>
     <h1 id="movieMixTitle">MovieMix: Movie Reviews</h1>
 
-    <!-- Inbetween Code is for the Nav Bar -->
-    <form action="/" id="sourcesForm">
-    <div class="pie pie1" id="sourcesFormButton" onclick="document.body.classList.remove('active')">
-        <div class="pie-color pie-color1">
-            <p class="pieSources">
-                Sources
-            </p>
-        </div>
-    </div>
-    </form>
+    <%- include("partials/navMenu.ejs") %>
 
-    <form action="temp" id="reviewForm">
-    <div class="pie pie2" id="reviewFormButton" onclick="document.body.classList.remove('active')">
-        <div class="pie-color pie-color2">
-            <p class="pieReview">
-                Review
-            </p>
-        </div>
-    </div>
-    </form>
-
-    <form action="/watchlist" id="watchlistForm">
-    <div class="pie pie3" id="watchlistFormButton" onclick="document.body.classList.remove('active')">
-        <div class="pie-color pie-color3">
-            <p class="pieWatchlist">
-                Watchlist
-            </p>
-        </div>
-    </div>
-    </form>
-    
-    <form action="/search" id="searchForm">
-    <div class="pie pie4" id="searchFormButton" onclick="document.body.classList.remove('active')">
-        <div class="pie-color pie-color4">
-            <p class="pieSearch">
-                Search
-            </p>
-        </div>
-    </div>
-    </form>
-
-    <div class="menu" onclick="document.body.classList.toggle('active')">
-    </div>
-    <!-- Inbetween Code is for the Nav Bar -->
-
-    <br>
-    <br>
+    <br><br>
     
     <div id="welcomeMessage">
         Welcome to MovieMix: Movie Reviews! 
@@ -63,12 +19,7 @@
         Here you can look up information about a movie, write a review on a movie, or create a list of movies you want to watch later.
         To begin, click on the film reel in the top left corner!
 
-
-        <br>
-        <br>
-        <br>
-        <br>
-
+        <br><br><br><br>
         
         <img id="switchingImage" src="/img/indexPage/jpPoster.webp" alt="Switching Image" width="200" height="300" style="object-fit: cover;">
         
@@ -76,8 +27,7 @@
     
     </div>
 
-    <br>
-    <br>
+    <br><br>
 
     <script src = "js/indexPageScript.js"></script>
 
