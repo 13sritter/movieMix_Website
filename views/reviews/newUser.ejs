@@ -1,0 +1,38 @@
+<%- include("../partials/head.ejs") %>
+
+  <body>
+
+    <h4 class="text-success myreviewspage" > Create New User Page </h1>
+
+    
+      <h1 class="text-info"> New User </h1>
+
+      <form class="newuser" action="/reviews/newuser" method="POST">
+      
+        First Name: <input type="text" name="firstName"><br>
+
+        Last Name: <input type="text" name="lastName"><br>
+
+        Username:
+        <input type="text" name="username"><br><br>
+
+        Password:
+        <!-- use password as a type -->
+        <input type="password" name="password"><br><br>
+
+        <button> Create New User </button><br><br><br>
+
+           <a href="/reviews/list">
+        <h6> <--back </h6>
+      </a>
+
+      </form>
+    </nav>
+
+      <% if (typeof message !="undefined") {%>
+        <h4><%= message %></h4>
+      <%}%>
+
+  </body>
+
+  </html>

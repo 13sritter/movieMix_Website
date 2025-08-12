@@ -112,3 +112,12 @@ body {
   .moreMovieInfo {
     margin-top: 5px;
   }
+
+  .login, .newuser {
+    text-align: center;
+    
+  }
+
+  .myreviewspage {
+    text-align: left;
+  }

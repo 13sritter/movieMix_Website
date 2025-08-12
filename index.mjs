@@ -1,12 +1,23 @@
 import express from 'express';
 import mysql from 'mysql2/promise';
 import fetch from 'node-fetch';
+import bcrypt from "bcrypt";
+import session from 'express-session';
 
 const app = express();
 const IMDB_KEY = "de647443";
 
 app.set('view engine', 'ejs');
 app.use(express.static('public'));
+
+//initializing sessions
+app.set('trust proxy', 1) // trust first proxy
+app.use(session({
+  secret: 'keyboard cat',
+  resave: false,
+  saveUninitialized: true,
+}))
+
 
 //for Express to get values using POST method
 app.use(express.urlencoded({ extended: true }));
@@ -25,20 +36,112 @@ app.get('/', (req, res) => {
   res.render('index');
 });
 
-// USER ------------------------------------------
 
-app.get('/users/list', async (req, res) => {
-  let sql = `SELECT * FROM user`;
-  const [rows] = await conn.query(sql);
-  res.render("reviews/userList", { "users": rows });
+app.use((req, res, next) => {
+  res.locals.userId = req.session.userId;
+  next(); // lets the request continue to the next middleware/route
 });
 
-app.get('/users/add', (req, res) => {
+
+app.get('/reviews/login', (req, res) => {
+  res.render('reviews/login', {message: req.query.message});
+});
+
+app.get('/reviews/newuser', (req, res) => {
+  res.render('reviews/newUser');
+});
+
+
+app.get('/reviews/logout', (req, res) => {
+    req.session.destroy();
+    // authenticated = false;       delete this!!
+   res.redirect('/reviews/list')
+});
+
+
+// after login should see reviews screen....
+app.post('/login', async (req, res) => {
+    let username = req.body.username;
+    let password = req.body.password;
+  
+    let passwordHash = "";
+
+    console.log(password); 
+    console.log("passwordHash:", password); 
+
+    let sql = `SELECT * FROM user WHERE username = ?`;
+    const [rows] = await conn.query(sql, [username]);
+    if (rows.length > 0) { //it found at least one record
+        passwordHash = rows[0].password;  //assign pwd on db
+    }
+    let match = await bcrypt.compare(password, passwordHash);
+
+    if (match){
+        req.session.fullName = rows[0].firstName + " " + rows[0].lastName;
+        console.log("Correct!")
+        req.session.userId = rows[0].userId;
+        req.session.firstName = rows[0].firstName;
+        req.session.lastName = rows[0].lastName;
+        req.session.authenticated = true;
+        res.redirect('/reviews/myreviews'); //create welcome view....back to the review page....*********
+    } else {
+        console.log("Incorrect password. Try again!");
+        res.render("login");
+    }
+});
+
+
+// create new user
+app.post('/reviews/newuser', async (req, res) => {
+    let insertSQL = `insert into user (firstName, lastName, username, password)
+                     values (?, ?, ?, ?)`
+ 
+    const plainPassword = req.body.password;
+    const saltRounds = 10;
+    const hashedPassword = await bcrypt.hash(plainPassword, saltRounds);
+    console.log("Hashed password:", hashedPassword);
+
+    let params = [req.body.firstName, req.body.lastName, req.body.username, hashedPassword]
+
+    const [insertData] = await conn.query(insertSQL, params);
+    console.log(insertData)
+
+    res.redirect(`/reviews/login?message=${encodeURIComponent('User Created!')}`);
+
+});
+
+
+
+//Need to use this for my-reviews, edit-reviews...add-reviews
+function isAuthenticated(req, res, next) {
+    if (req.session.authenticated) {
+        next();
+    } else {
+        res.redirect("/reviews/login");
+    }
+}
+
+
+
+
+
+// USER ------------------------------------------
+//DONT NEED CAN BE DELETED
+// app.get('/users/list', async (req, res) => {
+//   let sql = `SELECT * FROM user`;
+//   const [rows] = await conn.query(sql);
+//   res.render("reviews/userList", { "users": rows });
+// });
+
+
+app.get('/reviews/usersadd', (req, res) => {
 
   res.render('reviews/addUser');
 });
 
-app.post('/users/add', async (req, res) => {
+
+
+app.post('/reviews/usersadd', async (req, res) => {
 
   let sql = `INSERT INTO user (firstName, lastName)
                 VALUES (?, ?)`;
@@ -87,13 +190,25 @@ app.get('/reviews/list', async (req, res) => {
     sql = `SELECT * FROM movie_review NATURAL JOIN user WHERE userId = ?`;
     title = 'My Reviews';
   }
-
-
   const [rows] = await conn.query(sql, [userId]);
   res.render("reviews/reviewList", { "reviews": rows, currentUserId: 1, title });
 });
 
-app.get('/reviews/edit', async (req, res) => {
+//you'll see my reviews page after you login
+app.get('/reviews/myreviews', isAuthenticated, async (req, res) => {
+  let userId = req.session.userId;
+  let sql = `SELECT * FROM movie_review NATURAL JOIN user`;
+  let title = 'All Reviews';
+  if (userId) {
+    sql = `SELECT * FROM movie_review NATURAL JOIN user WHERE userId = ?`;
+    title = 'My Reviews';
+  }
+  const [rows] = await conn.query(sql, [userId]);
+  res.render("reviews/myreviews", { "reviews": rows, firstName: req.session.firstName, lastName: req.session.lastName});
+});
+
+
+app.get('/reviews/edit', isAuthenticated, async (req, res) => {
   let sql = `SELECT * FROM movie_review NATURAL JOIN user where reviewId = ?`;
   const [rows] = await conn.query(sql, [req.query.reviewId]);
 

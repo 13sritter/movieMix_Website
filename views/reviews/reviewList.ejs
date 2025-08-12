@@ -25,10 +25,6 @@
     <p><%=review.reviewText.substring(0,30)%>... </p>
       <div style="display:none"  id="full_review_<%=review.reviewId%>"><%=review.reviewText %></div>
     <p><button class="btn btn-primary readReview" id="<%=review.reviewId%>">read full review</button>
-      <% if(review.userId == currentUserId) { %>
-        <a class="btn btn-secondary" href="/reviews/edit?reviewId=<%=review.reviewId%>">edit</a>
-        <a class="btn btn-danger"  href="/reviews/delete?reviewId=<%=review.reviewId%>">delete</a>
-      <% } %>
     </p>
     </div>
   </section>
