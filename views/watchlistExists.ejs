@@ -9,7 +9,7 @@
 </head>
 <body>
 
-    <div id="blurEffect" style="filter: blur(4px);">
+    <div id="blurEffect">
     <table id="tableHeader">
         <tr>
             <td>
@@ -21,7 +21,7 @@
             </td>
         </tr>
     </table>
-    <br><br>
+    <br><br> 
 
     <h2><%=watchlistId[0].title%></h2>
     <input type="hidden" id="watchlistId" name="watchlistId" value="<%=watchlistId[0].watchlistId%>">
@@ -46,7 +46,7 @@
 
                 <form class="deleteWatchlistMovieForm">
                     <input type="hidden" class="movieId" value="<%=watchlistContents[i].movieId%>">
-                    <button type="submit" class="deleteWatchlistMovieButtonbuttonSize">Delete Movie</button>
+                    <button type="submit" class="deleteWatchlistMovieButton">Delete Movie</button>
                 </form> 
 
             </td>
