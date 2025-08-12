@@ -1,38 +1,55 @@
 <%- include("../partials/head.ejs") %>
+    <h1>New User</h1>
 
   <body>
+<%- include('../partials/reviewsNav.ejs') %>
 
-    <h4 class="text-success myreviewspage" > Create New User Page </h1>
+    <!-- <h4 class="text-success myreviewspage" > Create New User Page </h1> -->
+ <div class="center">
+    <div class="card auth-card">
+    <div class="auth-head h3 mb-0"> Enter Your Account Info</div>
+      <div class="auth-body">
+          <% if (typeof message != 'undefined') { %>
+        <div class="alert alert-danger" role="alert"><%=message%></div> 
+      <% } %>
 
-    
-      <h1 class="text-info"> New User </h1>
-
-      <form class="newuser" action="/reviews/newuser" method="POST">
+      <form action="/reviews/newuser" method="POST" class="needs-validation">
       
-        First Name: <input type="text" name="firstName"><br>
+        <div class="mb-3">
+          <label for="username" class="form-label">First Name</label>
+          <input type="text" class="form-control form-control-lg" id="firstName" name="firstName" required>
+          <div class="invalid-feedback">Please enter your first name.</div>
+        </div>
+<div class="mb-3">
+          <label for="username" class="form-label">Last Name</label>
+          <input type="text" class="form-control form-control-lg" id="lastName" name="lastName" required>
+          <div class="invalid-feedback">Please enter your last name.</div>
+        </div>
 
-        Last Name: <input type="text" name="lastName"><br>
+  <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" class="form-control form-control-lg" id="username" name="username" required>
+          <div class="invalid-feedback">Please enter your username.</div>
+        </div>
 
-        Username:
-        <input type="text" name="username"><br><br>
+       <div class="mb-2">
+          <label for="password" class="form-label">Password</label>
+          <div class="input-group input-group-lg">
+            <input type="password" class="form-control" id="password" name="password" required>
+          </div>
+          <div class="invalid-feedback">Please enter your password.</div>
+        </div>
+ <button type="submit" class="btn btn-primary btn-login">Submit</button>
 
-        Password:
-        <!-- use password as a type -->
-        <input type="password" name="password"><br><br>
 
-        <button> Create New User </button><br><br><br>
-
-           <a href="/reviews/list">
+           <!-- <a href="/reviews/list">
         <h6> <--back </h6>
-      </a>
+      </a> -->
 
-      </form>
-    </nav>
-
-      <% if (typeof message !="undefined") {%>
-        <h4><%= message %></h4>
-      <%}%>
-
+       </form>
+ </div>
+  </div>
+</div>
   </body>
 
   </html>

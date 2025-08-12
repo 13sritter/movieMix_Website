@@ -39,6 +39,8 @@ app.get('/', (req, res) => {
 
 app.use((req, res, next) => {
   res.locals.userId = req.session.userId;
+  res.locals.path = req.path;
+  console.log('userId', res.locals.userId);
   next(); // lets the request continue to the next middleware/route
 });
 
@@ -55,7 +57,7 @@ app.get('/reviews/newuser', (req, res) => {
 app.get('/reviews/logout', (req, res) => {
     req.session.destroy();
     // authenticated = false;       delete this!!
-   res.redirect('/reviews/list')
+   res.redirect('/reviews')
 });
 
 
@@ -155,10 +157,6 @@ app.post('/reviews/usersadd', async (req, res) => {
 // REVIEWS ------------------------------------------
 
 
-app.get('/reviews', (req, res) => {
-  res.render('reviews/index');
-});
-
 app.get('/reviews/add', (req, res) => {
   res.render('reviews/addReview');
 });
@@ -179,19 +177,18 @@ app.post('/reviews/add', async (req, res) => {
     req.body.reviewText,
   ]);
 
-  res.redirect('/reviews/list');
+  res.redirect('/reviews');
 });
 
-app.get('/reviews/list', async (req, res) => {
+app.get('/reviews', async (req, res) => {
   let userId = req.query.userId;
   let sql = `SELECT * FROM movie_review NATURAL JOIN user`;
-  let title = 'All Reviews';
   if (userId) {
     sql = `SELECT * FROM movie_review NATURAL JOIN user WHERE userId = ?`;
     title = 'My Reviews';
   }
   const [rows] = await conn.query(sql, [userId]);
-  res.render("reviews/reviewList", { "reviews": rows, currentUserId: 1, title });
+  res.render("reviews/index", { "reviews": rows  });
 });
 
 //you'll see my reviews page after you login
@@ -229,7 +226,7 @@ app.post('/reviews/edit', async (req, res) => {
     req.body.reviewText,
     req.body.reviewId
   ]);
-  res.redirect('/reviews/list');
+  res.redirect('/reviews');
 });
 
 app.get('/reviews/delete', async (req, res) => {
@@ -237,7 +234,7 @@ app.get('/reviews/delete', async (req, res) => {
   await conn.query(sql, [
     req.query.reviewId,
   ]);
-  res.redirect('/reviews/list');
+  res.redirect('/reviews');
 });
 
 app.get('/api/movie/:imdbId', async (req, res) => {
