@@ -17,13 +17,32 @@ document.getElementById("searchForm").addEventListener("submit", async (e) => {
         const div = document.createElement("div");
         div.style.marginBottom = "10px";
 
-        div.innerHTML = `
+        /*div.innerHTML = `
             <strong>${movie.Title}</strong> (${movie.Year})<br>
             <img src="${movie.Poster !== "N/A" ? movie.Poster : ""}" height="200" width="200"><br>
             <button type="button" data-imdbid="${movie.imdbID}">Select</button>
             <hr>`;
 
-        div.querySelector("button").addEventListener("click", () => selectMovie(movie.imdbID));
+        div.querySelector("button").addEventListener("click", () => selectMovie(movie.imdbID));*/
+        div.classList.add("searchResultItem");
+div.dataset.imdbid = movie.imdbID;
+
+div.innerHTML = `
+    <table>
+        <tr>
+            <td>
+                <img src="${movie.Poster !== "N/A" ? movie.Poster : ""}" height="150" width="100" alt="Poster">
+            </td>
+            <td style="padding-left: 20px; vertical-align: middle;">
+                <strong>${movie.Title}</strong><br>
+                <span>(Released ${movie.Year})</span>
+            </td>
+        </tr>
+    </table>
+`;
+
+div.addEventListener("click", () => selectMovie(movie.imdbID));
+
         resultsDiv.appendChild(div);
         });
       } else {

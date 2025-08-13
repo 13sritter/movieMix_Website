@@ -11,11 +11,10 @@ body{
   padding: 10px;
   margin-top: 10px;
   border-radius: 5px;
-  color: white;
 }
 
 #selectedMovieTitle {
-  font-size: 25px;
+  font-size: 30px;
   font-weight: bold;
   text-align: center;
   margin-top: 10px;
@@ -29,7 +28,6 @@ body{
 
 #userId, #ratingOptions, #reviewText {
   text-align: center;
-  color: white;
 }
 
 #userId input {
@@ -39,8 +37,8 @@ body{
 }
 
 #reviewText textarea {
-  width: 50%;
-  max-width: 500px;
+  width: 80%;
+  max-width: 800px;
   margin-top: 10px;
 }
 
@@ -59,6 +57,52 @@ body{
   margin: 20px auto;
 }
 
+/*New*/
+.searchResultItem {
+  background-color: white;
+  margin: 10px auto;
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid black;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.searchResultItem:hover {
+  background-color: goldenrod;
+  color: white;
+}
+
+.selectedPoster {
+  border: 3px solid goldenrod;
+  border-radius: 5px;
+  display: block;
+  margin: auto;
+}
+
+.formFieldsContainer {
+  background-color: rgb(255, 244, 223);
+  color: black;
+  padding: 20px;
+  margin: 20px auto;
+  width: 60%;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  border: 3px solid goldenrod;
+  border-radius: 5px;
+}
+
+#backToSearch:hover, #submitReviewBtn:hover {
+  background-color: goldenrod;
+  color: white;
+}
+
+#searchReviewBtn:hover {
+  background-color: goldenrod;
+  color: white;
+}
 
 .movie {
   display: flex;
