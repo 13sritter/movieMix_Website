@@ -396,7 +396,9 @@ app.post('/reviews/add', async (req, res) => {
 });
 
 app.get('/reviews', async (req, res) => {
-  let sql = `SELECT * FROM movie_review NATURAL JOIN user`;
+  let sql = `SELECT *,
+            DATE_FORMAT(dateWatched, '%Y-%m-%d') dateWatchedISO 
+            FROM movie_review NATURAL JOIN user`;
   const [rows] = await reviewsConn.query(sql);
   res.render("reviews/index", { "reviews": rows  });
 });
@@ -404,14 +406,19 @@ app.get('/reviews', async (req, res) => {
 //you'll see my reviews page after you login
 app.get('/reviews/myreviews', isAuthenticated, async (req, res) => {
   let userId = req.session.userId;
-  let sql = `SELECT * FROM movie_review NATURAL JOIN user WHERE userId = ?`;
+  let sql = `SELECT *,
+            DATE_FORMAT(dateWatched, '%Y-%m-%d') dateWatchedISO 
+            FROM movie_review NATURAL JOIN user WHERE userId = ?`;
   const [rows] = await reviewsConn.query(sql, [userId]);
   res.render("reviews/myreviews", { "reviews": rows, firstName: req.session.firstName, lastName: req.session.lastName});
 });
 
 
 app.get('/reviews/edit', isAuthenticated, async (req, res) => {
-  let sql = `SELECT * FROM movie_review NATURAL JOIN user where reviewId = ?`;
+  let sql = `SELECT *,
+            DATE_FORMAT(dateWatched, '%Y-%m-%d') dateWatchedISO
+            FROM movie_review 
+            NATURAL JOIN user where reviewId = ?`;
   const [rows] = await reviewsConn.query(sql, [req.query.reviewId]);
 
   const imdbId = rows[0].movieId;
@@ -425,13 +432,15 @@ app.get('/reviews/edit', isAuthenticated, async (req, res) => {
 
 app.post('/reviews/edit', async (req, res) => {
   let sql = `UPDATE movie_review 
-    SET rating = ?, reviewText = ? WHERE reviewId = ?`;
+    SET rating = ?, dateWatched = ?, reviewText = ? WHERE reviewId = ?`;
+
   await reviewsConn.query(sql, [
     req.body.rating,
+    req.body.dateWatched,
     req.body.reviewText,
     req.body.reviewId
   ]);
-  res.redirect('/reviews');
+  res.redirect('/reviews/myReviews');
 });
 
 app.get('/reviews/delete', async (req, res) => {
