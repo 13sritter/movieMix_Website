@@ -1,0 +1,78 @@
+<%- include('../partials/head.ejs') %>
+<body>
+<h1>Edit Review</h1>
+<%- include('../partials/reviewsNav.ejs') %>
+  <form method="post" action="/reviews/edit">
+    <input type="hidden" name="reviewId" value="<%=review.reviewId%>">
+    <div class="editReview">
+    <div class="movie">
+        <div><img src="<%=review.movieImage%>"></div>
+        <div>
+          <h3 class="title"><%=review.movieTitle%></h3>
+          <table>
+       <tr><th>Year</th><td><%=movie.Year%></td></tr>
+       <tr><th>Director</th><td><%=movie.Director%></td></tr>
+       <tr><th>Actors</th><td><%=movie.Actors%></td></tr>
+       <tr><th>Box Office</th><td><%=movie.BoxOffice%></td></tr>
+       <tr><th>ID</th><td><%=movie.imdbID%></td></tr>
+       <tr><th>Writer</th><td><%=movie.Writer%></td></tr>
+       <tr><th>Runtime</th><td><%=movie.Runtime%></td></tr>
+       <tr><th>Rated</th><td><%=movie.Rated%></td></tr>
+       <tr><th>Genre</th><td><%=movie.Genre%></td></tr>
+       <tr><th>Plot</th><td><%=movie.Plot%></td></tr>
+    </table>
+        </div>
+    </div>
+    <div class="reviewInfo">
+
+    
+    <strong>Rating:</strong> <br/>
+    <label><input class="form-check-input" size="1" name="rating" type="radio" value="1"
+    <% if (review.rating == 1) {%>
+      checked
+    <% } %>
+    > 1</label>
+    <label><input class="form-check-input" size="1" name="rating" type="radio" value="2"
+     <% if (review.rating == 2) {%>
+      checked
+    <% } %>
+    > 2</label>
+     <label><input class="form-check-input" size="1" name="rating" type="radio" value="3"
+     <% if (review.rating == 3) {%>
+      checked
+    <% } %>
+    > 3</label>
+    <label><input class="form-check-input" size="1" name="rating" type="radio" value="4"
+     <% if (review.rating == 4) {%>
+      checked
+    <% } %>
+    > 4</label>
+    <label><input class="form-check-input" size="1" name="rating" type="radio" value="5"
+     <% if (review.rating == 5) {%>
+      checked
+    <% } %>
+    > 5</label>
+    <br><br>
+    <strong>Review Text:</strong> <br/>
+    <textarea id="reviewText" class="form-control" name="reviewText"><%=review.reviewText%></textarea><br>
+    <div class="toastWrapper"><div id="toast" class="toast align-items-center text-bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+  <div class="d-flex">
+    <div class="toast-body">
+      Please enter a review!
+    </div>
+    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+  </div>
+</div>
+
+    </div>
+    
+    <button class="btn btn-primary">Update</button>
+    </div>
+    </div>
+  </form>
+
+  
+
+  <script src="/js/editReview.js"></script>
+</body>
+</html>
