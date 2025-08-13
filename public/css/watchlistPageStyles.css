@@ -6,7 +6,7 @@
     margin-bottom: -15px;
     margin-right: -8px;
     margin-left: -8px;
-}
+} 
 
 body{
     background-color: #C32a2a;
@@ -33,10 +33,29 @@ body{
   height: 200px;
 }
 
-.buttonSize{
+.buttonSize{ 
   margin-top: 20px;
   width:75px;
   height:40px;
+
+  cursor: pointer;
+  display: inline-block;
+  font-weight: 400;
+  color: #fff;
+  text-align: center;
+  vertical-align: middle;
+  user-select: none;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  border-radius: 0.25rem;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, 
+            border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.buttonSize:hover {
+  color: #fff;
+  background-color: #0056b3;
+  border-color: #004085;
 }
 
 #watchlistTable{
