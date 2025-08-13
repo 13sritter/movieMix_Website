@@ -41,7 +41,7 @@
 
             </td>
             <td id="tableInfo">
-                <form action="/api/addMovieToWatchlist" method="POST">
+                <form action="/api/addMovieToWatchlist" method="POST" id="addMovieToWatchlistForm">
                 <div class="searchResultsForm">
 
                     <input type="hidden" name="searchResultsMovieId" value="<%=searchResultsDetails.id%>">
@@ -81,6 +81,10 @@
                         
                     Select Watchlist: 
                     <select id="addMovieToWatchlistSelect" name="watchlistId">
+
+                        <option value="default">
+                            Select One
+                        </option>
 
                         <% for (i=0; i < watchlistInfo.length; i++) { %>
 
