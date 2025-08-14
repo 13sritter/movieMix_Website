@@ -34,7 +34,7 @@ document.querySelector("#watchlistFormButton").addEventListener("click", functio
 
 });
 
-const reviewtForm = document.getElementById("reviewForm");
+const reviewForm = document.getElementById("reviewForm");
 document.querySelector("#reviewFormButton").addEventListener("click", function(){
 
   reviewForm.submit();
