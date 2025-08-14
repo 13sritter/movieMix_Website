@@ -1,9 +1,11 @@
 <%- include('../partials/head.ejs') %>
 <body>
   <h2>Add a Review</h2>
+  <%- include('../partials/navMenu.ejs') %>
+  <%- include('../partials/reviewsNav.ejs') %><br>
 
   <!-- Movie Search Section -->
-  <form id="searchForm">
+  <form id="movieSearchForm">
     <input type="text" id="searchQuery" placeholder="Search for a movie..." required>
     <button type="submit" id="searchReviewBtn">Search</button>
   </form>
@@ -11,7 +13,7 @@
   <div id="searchResults"></div>
 
   <!-- Review Form - initially hidden -->
-  <form method="post" action="/reviews/add" id="reviewForm" style="display:none; margin-top: 20px;">
+  <form method="post" action="/reviews/add" id="movieReviewForm" style="display:none; margin-top: 20px;">
     <!--<h3>Selected Movie:</h3>-->
     <p id="selectedMovieTitle"></p>
     <img id="selectedMoviePoster" class="selectedPoster" src="" height="400" width="300"><br><br>
