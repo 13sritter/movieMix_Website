@@ -444,11 +444,11 @@ app.post('/reviews/edit', async (req, res) => {
 });
 
 app.get('/reviews/delete', async (req, res) => {
-  let sql = `DELETE FROM movie_review WHERE reviewId = ?)`;
+  let sql = `DELETE FROM movie_review WHERE reviewId = ?`;
   await reviewsConn.query(sql, [
     req.query.reviewId,
   ]);
-  res.redirect('/reviews');
+  res.redirect('/reviews/myReviews');
 });
 
 app.get('/api/movie/:imdbId', async (req, res) => {
