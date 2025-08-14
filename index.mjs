@@ -413,7 +413,7 @@ app.get('/reviews/myreviews', isAuthenticated, async (req, res) => {
             DATE_FORMAT(dateWatched, '%Y-%m-%d') dateWatchedISO 
             FROM movie_review NATURAL JOIN user WHERE userId = ?`;
   const [rows] = await reviewsConn.query(sql, [userId]);
-  res.render("reviews/myreviews", { "reviews": rows, firstName: req.session.firstName, lastName: req.session.lastName});
+  res.render("reviews/myReviews", { "reviews": rows, firstName: req.session.firstName, lastName: req.session.lastName});
 });
 
 
@@ -443,7 +443,7 @@ app.post('/reviews/edit', async (req, res) => {
     req.body.reviewText,
     req.body.reviewId
   ]);
-  res.redirect('/reviews/myReviews');
+  res.redirect('/reviews/myreviews');
 });
 
 app.get('/reviews/delete', async (req, res) => {
@@ -451,7 +451,7 @@ app.get('/reviews/delete', async (req, res) => {
   await reviewsConn.query(sql, [
     req.query.reviewId,
   ]);
-  res.redirect('/reviews/myReviews');
+  res.redirect('/reviews/myreviews');
 });
 
 app.get('/api/movie/:imdbId', async (req, res) => {
