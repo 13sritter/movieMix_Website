@@ -1,6 +1,6 @@
 const IMDB_KEY = 'de647443';
 
-document.getElementById("searchForm").addEventListener("submit", async (e) => {
+document.getElementById("movieSearchForm").addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const query = document.getElementById("searchQuery").value.trim();
@@ -55,14 +55,43 @@ async function selectMovie(imdbID) {
     document.getElementById("selectedMovieTitle").textContent = `${movie.Title} (${movie.Year})`;
     document.getElementById("selectedMoviePoster").src = movie.Poster;
 
-    document.getElementById("reviewForm").style.display = "block";
-    //document.getElementById("searchResults").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("movieReviewForm").style.display = "block";
+   
     document.getElementById("searchResults").style.display = 'none';
 }
 
 document.getElementById("backToSearch").addEventListener("click",backToSearch);
 
 function backToSearch(){
-    document.getElementById("reviewForm").style.display = "none";
+    document.getElementById("movieReviewForm").style.display = "none";
     document.getElementById("searchResults").style.display = 'block';
 }
+
+//For the Nav Bar to go to different web pages
+const searchForm = document.getElementById("searchForm");
+document.querySelector("#searchFormButton").addEventListener("click", function(){
+
+  searchForm.submit();
+
+});
+
+const watchlistForm = document.getElementById("watchlistForm");
+document.querySelector("#watchlistFormButton").addEventListener("click", function(){
+
+  watchlistForm.submit();
+
+});
+
+const reviewForm = document.getElementById("reviewForm");
+document.querySelector("#reviewFormButton").addEventListener("click", function(){
+
+  reviewForm.submit();
+
+});
+
+const sourcesForm = document.getElementById("sourcesForm");
+document.querySelector("#sourcesFormButton").addEventListener("click", function(){
+
+  sourcesForm.submit();
+
+});
