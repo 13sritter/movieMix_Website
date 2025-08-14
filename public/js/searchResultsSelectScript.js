@@ -146,7 +146,17 @@ async function nytInfo(){
 
 //Reset search page when user adds a movie to the watchlist
 async function addMovieToWatchlist(){
-  alert("Movie added to watchlist")
+
+  document.getElementById('addMovieToWatchlistForm').addEventListener('submit', function(event) {
+    let selectValue = document.getElementById('addMovieToWatchlistSelect').value;
+
+    if (selectValue === 'default') {
+      event.preventDefault(); // Prevent form submission
+      alert('Form submission prevented. Choose a valid "select option".');
+    } else {
+      alert("Movie added to watchlist")
+    }
+  });
   post = 0;
   reset();
-}
+} 

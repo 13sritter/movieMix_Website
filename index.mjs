@@ -7,8 +7,8 @@ import session from 'express-session';
 const app = express();
 const IMDB_KEY = "de647443";
 
-app.set('view engine', 'ejs');
-app.use(express.static('public'));
+app.set("view engine", "ejs");
+app.use(express.static("public"));
 
 //initializing sessions
 app.set('trust proxy', 1) // trust first proxy
@@ -17,7 +17,6 @@ app.use(session({
   resave: false,
   saveUninitialized: true,
 }))
-
 
 //for Express to get values using POST method
 app.use(express.urlencoded({ extended: true }));
@@ -270,7 +269,6 @@ app.get('/watchlistMovieDelete/:watchlistId/:movieId' , async (req, res) => {
          WHERE movieId = ?`;
    const [rows] = await conn.query(sql , [movieId]);
    res.redirect(`/watchlistExists/${watchlistId}`);
-  res.render('index');
 });
 
 
@@ -461,5 +459,5 @@ app.get('/api/movie/:imdbId', async (req, res) => {
 });
 
 app.listen(3000, () => {
-  console.log("Express server running")
-})
+   console.log('Local Server Started');
+});

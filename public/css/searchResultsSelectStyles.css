@@ -12,7 +12,7 @@
     margin-left: -8px;
 }
  
-#backButton{
+#backButton{ 
   color: white;
   font-size: 18px;
   padding-left: 20px;
@@ -71,9 +71,54 @@ padding-right: 150px;
 }
 
 .buttonSize{
-    width: 120px;
-    height: 30px;
+  width: 150px;
+  height: 30px;
+
+  cursor: pointer;
+  display: inline-block;
+  font-weight: 400;
+  color: #fff;
+  text-align: center;
+  vertical-align: middle;
+  user-select: none;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.25rem;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, 
+            border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
+
+.buttonSize:hover {
+  color: #fff;
+  background-color: #0056b3;
+  border-color: #004085;
+}
+
+#addMovieToWatchlistButton{
+  width: 150px;
+  height: 30px;
+
+  cursor: pointer;
+  display: inline-block;
+  color: #fff;
+  text-align: center;
+  vertical-align: middle;
+  user-select: none;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.25rem;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, 
+            border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+#addMovieToWatchlistButton:hover {
+  color: #fff;
+  background-color: #0056b3;
+  border-color: #004085;
+}
+
 
 #tableCredits{
   margin-left: auto;

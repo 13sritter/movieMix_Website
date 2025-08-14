@@ -41,7 +41,7 @@
 
             </td>
             <td id="tableInfo">
-                <form action="/api/addMovieToWatchlist" method="POST">
+                <form action="/api/addMovieToWatchlist" method="POST" id="addMovieToWatchlistForm">
                 <div class="searchResultsForm">
 
                     <input type="hidden" name="searchResultsMovieId" value="<%=searchResultsDetails.id%>">
@@ -82,6 +82,10 @@
                     Select Watchlist: 
                     <select id="addMovieToWatchlistSelect" name="watchlistId">
 
+                        <option value="default">
+                            Select One
+                        </option>
+
                         <% for (i=0; i < watchlistInfo.length; i++) { %>
 
                             <option id="addMovieToWatchlistOption" name="watchlistId" value="<%=watchlistInfo[i].watchlistId%>">
@@ -92,7 +96,7 @@
 
                     </select>
 
-                    <button id="addMovieToWatchlistButton" onclick="addMovieToWatchlist()"> Add to Selected Watchlist </button>
+                    <button id="addMovieToWatchlistButton" onclick="addMovieToWatchlist()"> Add to Selected List </button>
 
                 </div>
                 </form>
@@ -104,7 +108,7 @@
 
         <br>
         <button class="buttonSize" onclick="castList(); crewList(); hideButton()">Reveal Credits </button>
-        <br>
+        <br><br>
 
         <table id="tableCredits">
             <tr>
@@ -128,6 +132,7 @@
         <br><br>
         <input type="hidden" id="movieTitleNYT" value="<%=searchResultsDetails.title%>">
         <button class="buttonSize" id="revealArticlesNYT" onclick="nytInfo()">Reveal Articles</button>
+        <br><br>
 
         <div id="searchResultsFormNYTPara">
             <p id="nytTitle0"></p>
