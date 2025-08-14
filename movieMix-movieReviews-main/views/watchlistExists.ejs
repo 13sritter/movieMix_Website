@@ -1,0 +1,64 @@
+<!--Author: Shane Ritter-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watchlist Page: Exists</title>
+    <link href="/css/watchlistExistsStyles.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+
+    <div id="blurEffect">
+    <table id="tableHeader">
+        <tr>
+            <td>
+                 <a href="/watchlist" id="backButton"> ⇦ Back To Watchlist Page</a>
+                 <form id="passwordWrong"></form>
+            </td>
+            <td>
+                <h1 id="movieMixTitle">MovieMix: Movie Reviews</h1>
+            </td>
+        </tr>
+    </table>
+    <br><br> 
+
+    <h2><%=watchlistId[0].title%></h2>
+    <input type="hidden" id="watchlistId" name="watchlistId" value="<%=watchlistId[0].watchlistId%>">
+
+    <div id="watchlistDisplayForm">
+    <% for (i=0; i < watchlistContents.length; i++) { %>
+    <div style="border-bottom: 3px solid black;"> 
+    <table id="watchlistDisplayTable">
+
+        <tr>
+            <td class="watchlistMoviePosterTable">
+                <img src="<%=watchlistContents[i].moviePosterUrl%>" alt="No Available Poster" class="watchlistMoviePoster">
+            </td>
+            <td class="watchlistMovieTitleTable">
+                <%=watchlistContents[i].movieTitle%>
+            </td>
+            <td class="watchlistMovieDateTable">
+                 Released: <%=watchlistContents[i].movieDate%>
+            </td>
+            <td class="watchlistDeleteButtonTable">
+                <input type="hidden" id="movieId" name="movieId" value="<%=watchlistContents[i].movieId%>">
+
+                <form class="deleteWatchlistMovieForm">
+                    <input type="hidden" class="movieId" value="<%=watchlistContents[i].movieId%>">
+                    <button type="submit" class="deleteWatchlistMovieButton">Delete Movie</button>
+                </form> 
+
+            </td>
+        </tr>
+        
+    </table>
+    </div>
+    <% } %>
+    </div>
+    </div>
+
+    <script src = "/js/watchlistExists.js"></script>
+
+</body>
+</html>

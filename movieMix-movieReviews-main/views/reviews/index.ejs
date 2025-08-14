@@ -1,0 +1,9 @@
+<%- include('../partials/head.ejs') %>
+<body class="reviews">
+<h1>All Reviews</h1>
+<%- include("../partials/navMenu.ejs") %>
+<%- include('../partials/reviewsNav.ejs') %>
+<%- include('../partials/reviewsList.ejs', {reviews, showEdit: false}) %>
+<script src = "js/indexPageScript.js"></script>
+</body>
+</html>

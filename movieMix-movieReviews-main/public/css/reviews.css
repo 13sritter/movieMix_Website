@@ -1,0 +1,287 @@
+.reviews {
+  text-align: left;
+  color: black;
+}
+
+.reviews .menu div, .reviews .menu {
+  box-sizing: content-box;
+}
+
+.movie {
+  display: flex;
+  width: 400px;
+  /* border: 1px solid #dedede; */
+  background-color: #eee;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.movie img {
+  width: 100px;
+  display: block;
+  margin: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.movie .title {
+  margin-top: 15px;
+  font-size: 18px;
+}
+
+.movie .year {
+  font-size: 16px;
+}
+
+.movie table {
+  margin-bottom: 20px;
+}
+
+.stars {
+  color: gold;
+}
+
+.review {
+  display: flex;
+  column-gap: 20px;
+  background-color: #fff;
+  border-radius: 12px;
+  margin: 20px;
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  margin-bottom: 25px;
+  align-items: center;
+  background-color: #eee;
+}
+
+.reviewInfo {
+  padding: 12px;
+  background-color: #fff;
+  flex-grow: 1;
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.reviewInfo label {
+  margin-right: 10px;
+}
+
+.editReview {
+  display: flex;
+  column-gap: 20px;
+  border-radius: 12px;
+  margin: 20px;
+  background-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  margin-bottom: 25px;
+  align-items: top;
+  background-color: #eee;
+}
+
+.editReview textarea {
+  width: 100%;
+  height: 150px;
+}
+
+.editReview .movie img {
+  width: 150px;
+
+}
+
+.editReview .movie {
+  width: 450px;
+}
+
+/* body {
+      background-color: #b52828;
+    
+    } */
+.reviews h1 {
+  text-align: center;
+  padding: 20px 0;
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.reviews nav {
+  text-align: right;
+  margin-right: 20px;
+}
+
+
+.toastWrapper {
+  height: 0px;
+  position: relative;
+  top: -70px;
+}
+
+.moreMovieInfo {
+  margin-top: 5px;
+}
+
+.login,
+.newuser {
+  text-align: center;
+
+}
+
+.myreviewspage {
+  text-align: left;
+}
+
+.topnav {
+  background: #B42727;
+  /* rich red */
+  color: #fff;
+  padding: 24px clamp(16px, 6vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topnav-title {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.topnav-menu {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #0e0e0e;
+  background: #e9e9e9;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .18), inset 0 0 0 2px rgba(255, 255, 255, .16);
+  transition: transform .06s ease, filter .15s ease, box-shadow .15s ease;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.nav-link:active {
+  transform: translateY(0);
+  filter: brightness(.95);
+}
+
+.all {
+  background: #E6F4F1;
+  color: #0C514A;
+}
+
+/* soft aqua */
+.mine {
+  background: #FFF3CC;
+  color: #7A5700;
+}
+
+/* warm sun */
+.add {
+  background: #F1E2FF;
+  color: #512E87;
+}
+
+/* lavender */
+.logout {
+  background: #DFF4DA;
+  color: #215B2A;
+}
+
+/* mint */
+
+.all:hover {
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .2), inset 0 0 0 2px #A9DDD6;
+}
+
+.mine:hover {
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .2), inset 0 0 0 2px #FFD877;
+}
+
+.add:hover {
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .2), inset 0 0 0 2px #D3B7FF;
+}
+
+.logout:hover {
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .2), inset 0 0 0 2px #A6E7A6;
+}
+
+.is-active {
+  outline: 0;
+  position: relative;
+}
+
+.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -10px;
+  width: 70%;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .9);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .2);
+}
+
+/** login **/
+
+.auth-card {
+  width: min(460px, 92vw);
+  border: 0;
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .25);
+  overflow: hidden;
+}
+
+.auth-head {
+  background: #0ec4db;
+  /* teal that pops on red */
+  color: #05323a;
+  padding: 20px 24px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: .4px;
+}
+
+.auth-body {
+  padding: 28px;
+  background: #ffffff;
+}
+
+.btn-login {
+  width: 100%;
+  font-weight: 700;
+}
+
+.muted {
+  color: #6c757d;
+  font-size: .95rem;
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 100px;
+  position: absolute;
+}
