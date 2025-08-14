@@ -1,0 +1,161 @@
+<!--Author: Shane Ritter-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="/css/searchResultsSelectStyles.css" rel="stylesheet" type="text/css" />
+    <title>Search Results</title>
+</head>
+<body>
+
+    <table id="tableHeader">
+        <tr> 
+            <td>
+                <a href="/search" id="backButton" onclick="reset()"> ⇦ Back To Search</a>
+            </td>
+            <td>
+                <h1 id="movieMixTitle">MovieMix: Movie Reviews</h1>
+            </td>
+        </tr>
+    </table>
+
+    <form method="POST" action="/searchResultsSelect" id="temp" name="temp">
+        <input type="hidden" id="getMovieIdVariable" name="getMovieIdVariable"> </input>
+        <input type="hidden" id="getMovieTitleVariable" name="getMovieTitleVariable"> </input>
+        <!-- Name must match index.mjs on  req.body.? -->
+        <br>
+    </form>
+
+    <br><br>
+
+    <div>
+
+    <table>
+        <tr>
+            <td id="tableImg">
+                <figure>
+                    <img id="moviePoster" src="https://image.tmdb.org/t/p/w342<%=searchResultsDetails.poster_path%>" alt="No Available Poster">
+                </figure>
+                <br>
+
+            </td>
+            <td id="tableInfo">
+                <form action="/api/addMovieToWatchlist" method="POST" id="addMovieToWatchlistForm">
+                <div class="searchResultsForm">
+
+                    <input type="hidden" name="searchResultsMovieId" value="<%=searchResultsDetails.id%>">
+                    <input type="hidden" name="searchResultsTitle" value="<%=searchResultsDetails.title%>">
+                    <input type="hidden" name="searchResultsDate" value="<%=searchResultsDetails.release_date%>">
+                    <input type="hidden" name="searchResultsUrl" value="https://image.tmdb.org/t/p/w92<%=searchResultsDetails.poster_path%>">
+
+                    <span class="searchResultsFormTextHeader"> General Information: </span>
+                    <br>
+                    <b>Title:</b> <%=searchResultsDetails.title%> 
+                    <br>
+                    <b>Description:</b> <%=searchResultsDetails.overview%>
+                    <br>
+                    <b>Release Date:</b> <%=searchResultsDetails.release_date%>
+                    <br>
+                    <b>Runtime:</b> <%=searchResultsDetails.runtime%> mins
+                    <br>
+                    <!--<b>Genre</b>-->
+  
+
+                    <br>
+                    <span class="searchResultsFormTextHeader">Production Information: </span>
+                    <br>
+                    <b>Budget:</b> $ <%=searchResultsDetails.budget%>
+                    <br>
+                    <b>Box Office:</b> $ <%=searchResultsDetails.revenue%>
+                    <br>
+                    <!--<b>Production Companies</b>-->
+
+                </div>
+
+                <br><br>
+
+                <div class="searchResultsForm">
+                    Would you like to add this to a watchlist?
+                    <br>
+                        
+                    Select Watchlist: 
+                    <select id="addMovieToWatchlistSelect" name="watchlistId">
+
+                        <option value="default">
+                            Select One
+                        </option>
+
+                        <% for (i=0; i < watchlistInfo.length; i++) { %>
+
+                            <option id="addMovieToWatchlistOption" name="watchlistId" value="<%=watchlistInfo[i].watchlistId%>">
+                                <%=watchlistInfo[i].title%>
+                            </option>
+
+                        <% } %>
+
+                    </select>
+
+                    <button id="addMovieToWatchlistButton" onclick="addMovieToWatchlist()"> Add to Selected List </button>
+
+                </div>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+    <div id="searchResultsFormCredits">
+
+        <br>
+        <button class="buttonSize" onclick="castList(); crewList(); hideButton()">Reveal Credits </button>
+        <br><br>
+
+        <table id="tableCredits">
+            <tr>
+                <td id="tableCast">
+                    <p id="castList" name="castList"></p>
+                </td>
+                <td id="tableCrew">
+                    <p id="crewList" name="crewList"></p>
+                </td>
+            </tr>
+        </table>
+
+        <br>
+
+    </div>
+
+    <br><br>
+
+    <div id="searchResultsFormNYT">
+        <b>New York Times Articles that MAY Relate to this Film (Results Vary):</b>
+        <br><br>
+        <input type="hidden" id="movieTitleNYT" value="<%=searchResultsDetails.title%>">
+        <button class="buttonSize" id="revealArticlesNYT" onclick="nytInfo()">Reveal Articles</button>
+        <br><br>
+
+        <div id="searchResultsFormNYTPara">
+            <p id="nytTitle0"></p>
+            <p id="nytAbstract0"></p>
+            <a href="" id="nytUrl0"></a>
+
+            <p id="nytTitle1"></p>
+            <p id="nytAbstract1"></p>
+            <a href="" id="nytUrl1"></a>
+
+            <p id="nytTitle2"></p>
+            <p id="nytAbstract2"></p>
+            <a href="" id="nytUrl2"></a>
+        </div>
+    </div>
+    
+    </div>
+
+
+
+
+
+    <script src = "/js/searchResultsSelectScript.js"></script>
+    
+</body>
+</html>

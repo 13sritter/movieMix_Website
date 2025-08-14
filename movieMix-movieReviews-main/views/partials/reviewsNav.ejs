@@ -1,0 +1,11 @@
+<nav>
+<ul class="topnav-menu">
+    <li><a class="nav-link all <%= path=='/reviews' ? 'is-active' : '' %>" href="/reviews">All Reviews</a></li>
+    <li><a class="nav-link mine <%= path=='/reviews/myreviews' ? 'is-active' : '' %>" href="/reviews/myreviews">My Reviews</a></li>
+    <li><a class="nav-link add <%= path=='/reviews/add' ? 'is-active' : '' %>" href="/reviews/add">Add Review</a></li>
+
+  <% if (userId) { %>
+    <li><a class="nav-link logout" href="/reviews/logout">Logout</a></li>
+    <% } %>
+  </ul>
+  </nav>

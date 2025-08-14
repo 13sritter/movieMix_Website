@@ -1,0 +1,103 @@
+/* Author: Shane Ritter */
+#tableHeader{
+    padding-top: 30px;
+} 
+
+#movieMixTitle{
+    color: white;
+    padding-left: 396px;
+    margin-top: -15px;
+    margin-bottom: -15px;
+    margin-right: -8px;
+    margin-left: -8px;
+}
+ 
+#backButton{
+  color: white;
+  font-size: 18px;
+  padding-left: 20px;
+}
+
+body{
+    background-color: #C32a2a;
+    color: white;
+    text-align: center;
+}
+
+#watchlistDisplayTable{
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.watchlistRow{
+    border: 3px solid #e8b200;
+}
+
+.deleteWatchlistMovieButton{
+    width: 120px;
+    height: 30px;
+    cursor: pointer;
+    display: inline-block;
+    font-weight: 400;
+    color: #fff;
+    text-align: center;
+    vertical-align: middle;
+    user-select: none;
+    background-color: #007bff;
+    border: 1px solid #007bff;
+    border-radius: 0.25rem;
+    transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, 
+                border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.deleteWatchlistMovieButton:hover {
+  color: #fff;
+  background-color: #0056b3;
+  border-color: #004085;
+}
+
+#watchlistDisplayForm{
+  background-color: white;
+  color: black;
+  text-align: left;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  padding-left: 20px;
+  padding-right: 20px;
+  margin-top: 40px;
+  margin-right: 300px;
+  margin-left: 300px;
+  border: 5px solid white;
+  border-radius: 10px;
+  font-size: 20px;
+}  
+
+.watchlistTableRow{
+    padding-top: 2px;
+    padding-bottom: 2px;
+    margin-bottom: 1px;
+    border-bottom: 3px solid black;
+}
+
+.watchlistMoviePoster{
+    border: 3px solid #e8b200;
+}
+.watchlistMoviePosterTable{
+    width: 100px;
+    padding-top: 5px;
+}
+
+.watchlistMovieTitleTable{
+    width: 200px;
+    text-align: center;
+}
+
+.watchlistMovieDateTable{
+    width: 100px;
+
+}
+
+.watchlistDeleteButtonTable{
+    width: 150px;
+    text-align: center;
+}
