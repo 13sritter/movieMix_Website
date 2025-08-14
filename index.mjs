@@ -374,7 +374,7 @@ app.get('/reviews/add', (req, res) => {
   res.render('reviews/addReview');
 });
 
-app.post('/reviews/add', async (req, res) => {
+/*app.post('/reviews/add', async (req, res) => {
 
   let sql = `INSERT INTO movie_review (movieTitle, 
     movieYear, movieId, movieImage, 
@@ -386,6 +386,26 @@ app.post('/reviews/add', async (req, res) => {
     req.body.movieId,
     req.body.movieImage,
     req.body.userId,
+    req.body.rating,
+    req.body.reviewText,
+  ]);
+    res.redirect('/reviews');
+});*/
+
+  app.post('/reviews/add', isAuthenticated, async (req, res) => {
+  const userId = req.session.userId;
+
+  let sql = `INSERT INTO movie_review (
+    movieTitle, movieYear, movieId, movieImage, 
+    userId, rating, reviewText
+  ) VALUES (?, ?, ?, ?, ?, ?, ?)`;
+
+  await reviewsConn.query(sql, [
+    req.body.movieTitle,
+    req.body.movieYear,
+    req.body.movieId,
+    req.body.movieImage,
+    userId,
     req.body.rating,
     req.body.reviewText,
   ]);

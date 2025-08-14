@@ -1,14 +1,52 @@
 <%- include('../partials/head.ejs') %>
-<body class="reviews">
-  <form method="post" action="/reviews/add">
-    Movie Title: <input name="movieTitle" type="text"><br>
-    Movie Year: <input name="movieYear" type="text"><br>
-    Movie ID: <input name="movieId" type="text"><br>
-    Movie Image: <input name="movieImage" type="text"><br>
-    User ID: <input name="userId" type="text"><br>
-    Rating: <input name="rating" type="text"><br>
-    Review Text: <textarea name="reviewText"></textarea><br>
-    <button>Add</button>
+<body>
+  <h2>Add a Review</h2>
+
+  <!-- Movie Search Section -->
+  <form id="searchForm">
+    <input type="text" id="searchQuery" placeholder="Search for a movie..." required>
+    <button type="submit" id="searchReviewBtn">Search</button>
   </form>
+
+  <div id="searchResults"></div>
+
+  <!-- Review Form - initially hidden -->
+  <form method="post" action="/reviews/add" id="reviewForm" style="display:none; margin-top: 20px;">
+    <!--<h3>Selected Movie:</h3>-->
+    <p id="selectedMovieTitle"></p>
+    <img id="selectedMoviePoster" class="selectedPoster" src="" height="400" width="300"><br><br>
+
+    <input name="movieTitle" id="movieTitle" type="hidden">
+    <input name="movieYear" id="movieYear" type="hidden">
+    <input name="movieId" id="movieId" type="hidden">
+    <input name="movieImage" id="movieImage" type="hidden">
+
+    <button type="button" id="backToSearch">Back to Search</button><br><br>
+
+    <div class="formFieldsContainer">
+    <!--<div id="userId">
+    User ID: <input name="userId" type="number" min="1" required><br><br>
+    </div>-->
+
+    <div id="ratingOptions">Rating:
+                  <label><input type="radio" name="rating" value="1"> 1</label>
+                  <label><input type="radio" name="rating" value="2"> 2</label>
+                  <label><input type="radio" name="rating" value="3"> 3</label>
+                  <label><input type="radio" name="rating" value="4"> 4</label>
+                  <label><input type="radio" name="rating" value="5"> 5</label>
+                 </div><br>
+
+    <div id="reviewText">          
+    Review Text:<br>
+    <textarea name="reviewText" required></textarea><br><br>
+    </div>
+
+    <button type="submit" id="submitReviewBtn">Submit Review</button>
+    </div>
+
+  </form>
+
+  <script src="/js/addReviewScript.js"></script>
+
 </body>
 </html>
